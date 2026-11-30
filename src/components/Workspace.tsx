@@ -74,7 +74,7 @@ export function Workspace({ app, stage, error, onLoaded, onRefine, onBackHome }:
           app={app}
           device={device}
           refreshKey={refreshKey}
-          onLoaded={() => { setRuntimeError(''); onLoaded() }}
+          onLoaded={onLoaded}
           onRuntimeError={setRuntimeError}
           onDataSaved={() => setSavedAt(new Intl.DateTimeFormat('zh-CN', { hour: '2-digit', minute: '2-digit' }).format(new Date()))}
         />

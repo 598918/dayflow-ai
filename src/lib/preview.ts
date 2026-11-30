@@ -56,17 +56,20 @@ export function prepareExportHtml(html: string, appId: string): string {
   const storage = `<script>
 (() => {
   const prefix = 'dayflow-export:${appId}:';
+  const memory = new Map();
   window.appStorage = {
     load: async (key, fallback) => {
       try {
         const value = window.localStorage.getItem(prefix + key);
-        return value === null ? fallback : JSON.parse(value);
-      } catch {
-        return fallback;
-      }
+        if (value !== null) return JSON.parse(value);
+      } catch {}
+      return memory.has(key) ? memory.get(key) : fallback;
     },
     save: async (key, value) => {
-      window.localStorage.setItem(prefix + key, JSON.stringify(value));
+      memory.set(key, value);
+      try {
+        window.localStorage.setItem(prefix + key, JSON.stringify(value));
+      } catch {}
       return value;
     },
   };

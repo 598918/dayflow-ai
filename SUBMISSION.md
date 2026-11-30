@@ -2,8 +2,8 @@
 
 ## 项目链接
 
-- 在线 Demo：待发布
-- GitHub 源码：待发布
+- 在线 Demo：https://dayflow-ai-sandy.vercel.app/
+- GitHub 源码：https://github.com/598918/dayflow-ai
 - 架构与流程：见仓库 `README.md`
 
 ## 一句话介绍

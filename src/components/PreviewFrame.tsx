@@ -67,7 +67,10 @@ export function PreviewFrame({ app, device, refreshKey, onLoaded, onRuntimeError
           srcDoc={srcDoc}
           title={`${app.name} 应用预览`}
           sandbox="allow-scripts allow-forms"
-          onLoad={onLoaded}
+          onLoad={(event) => {
+            event.currentTarget.focus()
+            onLoaded()
+          }}
         />
       </div>
     </div>

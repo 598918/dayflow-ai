@@ -18,8 +18,8 @@ interface SetupScreenProps {
 
 const EXAMPLES = [
   '生成一个个人助理，每日整理待办、自动拆分任务、跟进提醒并汇总日报',
-  '生成一个学习习惯助手，安排今日重点、拆分阅读任务并汇总学习进展',
-  '生成一个自由职业者工作助理，跟进项目任务、截止日期和每日工作总结',
+  '生成一个完整可玩的 2048 游戏，支持方向键和 WASD、滑动操作、计分、最高分、重新开始、游戏结束和胜利提示',
+  '生成一个完整可玩的贪吃蛇游戏，支持方向键和 WASD、滑动操作、计分、暂停、重新开始、加速和游戏结束提示',
 ]
 
 const STEPS = [
@@ -49,13 +49,13 @@ export function SetupScreen({ prompt, mode, stage, error, modelConfig, savedAppN
         <section className="setup-intro">
           <div className="intro-badge"><Sparkles size={14} />AGENT-POWERED APP BUILDER</div>
           <h1>把一个想法，变成<br /><span>今天就能用的应用。</span></h1>
-          <p>描述你想要的个人助理。Agent 负责生成应用，<br className="desktop-break" />你专注于整理任务、跟进进展和完成今天。</p>
+          <p>描述你想要的游戏或应用。Agent 负责生成代码，<br className="desktop-break" />你专注于创意、交互与体验。</p>
         </section>
         <section className="generator-card">
           {generating ? (
             <div className="generation-progress" aria-live="polite">
               <div className="progress-symbol"><LoaderCircle className="spin" size={26} /></div>
-              <h2>正在生成你的个人助理</h2>
+              <h2>正在生成你的应用</h2>
               <p>这不是静态演示，代码完成后会立即在页面中运行。</p>
               <div className="progress-steps">
                 {STEPS.map((step, index) => {
@@ -82,7 +82,7 @@ export function SetupScreen({ prompt, mode, stage, error, modelConfig, savedAppN
                 maxLength={2000}
                 rows={5}
                 aria-label="应用需求"
-                placeholder="例如：生成一个个人助理，每日整理待办、自动拆分任务、跟进提醒并汇总日报"
+                placeholder="例如：生成一个支持方向键、滑动操作、计分和重新开始的 2048 游戏"
               />
               <div className="generator-options">
                 <div className="mode-switch" aria-label="生成模式">
@@ -90,7 +90,7 @@ export function SetupScreen({ prompt, mode, stage, error, modelConfig, savedAppN
                   <button type="button" className={mode === 'model' ? 'active' : ''} onClick={() => onModeChange('model')} disabled={!modelConfig.configured} title={modelConfig.configured ? '使用服务端 AI 模型' : '服务端未配置模型'}><Sparkles size={14} />AI 生成</button>
                 </div>
                 <button className="generate-button" type="submit" disabled={prompt.trim().length < 6}>
-                  生成我的助理<ArrowUp size={17} />
+                  生成我的应用<ArrowUp size={17} />
                 </button>
               </div>
               <div className="mode-description">
@@ -104,7 +104,7 @@ export function SetupScreen({ prompt, mode, stage, error, modelConfig, savedAppN
         </section>
         <div className="example-prompts">
           <span>试试这些方向</span>
-          <div>{EXAMPLES.map((example, index) => <button key={example} onClick={() => onPromptChange(example)} disabled={generating}>{['每日个人助理', '学习习惯助手', '自由职业者助理'][index]}</button>)}</div>
+          <div>{EXAMPLES.map((example, index) => <button key={example} onClick={() => onPromptChange(example)} disabled={generating}>{['每日个人助理', '2048 游戏', '贪吃蛇游戏'][index]}</button>)}</div>
         </div>
         <section className="feature-strip" aria-label="产品能力">
           <div><Code2 size={18} /><span><strong>真实应用代码</strong><small>HTML、样式与交互逻辑</small></span></div>

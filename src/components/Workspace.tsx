@@ -39,7 +39,7 @@ export function Workspace({ app, stage, error, onLoaded, onRefine, onBackHome }:
     if (success) {
       setInstruction('')
       setDrawerOpen(false)
-      notify('应用已更新，任务数据保持不变')
+      notify('应用已更新，已有数据保持不变')
     }
   }
 
@@ -88,12 +88,12 @@ export function Workspace({ app, stage, error, onLoaded, onRefine, onBackHome }:
         <div className="drawer-content">
           <div className="original-prompt"><span>原始需求</span><p>{app.prompt}</p></div>
           <label className="instruction-label" htmlFor="refine-input">这次想改变什么？</label>
-          <textarea id="refine-input" rows={6} maxLength={2000} value={instruction} onChange={(event) => setInstruction(event.target.value)} placeholder="例如：改成绿色主题，使用更紧凑的任务列表" />
+          <textarea id="refine-input" rows={6} maxLength={2000} value={instruction} onChange={(event) => setInstruction(event.target.value)} placeholder="例如：改成绿色主题，优化移动端操作和布局" />
           <div className="refine-suggestions">
             <span>快速建议</span>
-            {['改成绿色主题', '使用紧凑布局', '改名为 FocusDay'].map((suggestion) => <button key={suggestion} onClick={() => setInstruction(suggestion)}>{suggestion}<ChevronRight size={13} /></button>)}
+            {['改成绿色主题', '优化移动端操作', '使用紧凑布局'].map((suggestion) => <button key={suggestion} onClick={() => setInstruction(suggestion)}>{suggestion}<ChevronRight size={13} /></button>)}
           </div>
-          <div className="drawer-note"><Database size={16} /><p>更新代码不会清空 DayFlow 中已保存的任务。{app.mode === 'local-demo' ? '本地演示模式支持修改名称、主题色和布局密度。' : 'AI 模式会基于当前完整代码继续修改。'}</p></div>
+          <div className="drawer-note"><Database size={16} /><p>更新代码会保留当前应用已保存的数据。{app.mode === 'local-demo' ? '本地演示模式支持修改名称、主题色和布局密度。' : 'AI 模式会基于当前完整代码继续修改。'}</p></div>
         </div>
         <div className="drawer-footer"><button className="button secondary" onClick={() => setDrawerOpen(false)} disabled={refining}>取消</button><button className="button primary" onClick={submitRefinement} disabled={refining || instruction.trim().length < 2}>{refining ? <LoaderCircle className="spin" size={15} /> : <Sparkles size={15} />}生成新版本</button></div>
       </aside>
